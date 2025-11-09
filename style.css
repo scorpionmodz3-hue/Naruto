@@ -1,0 +1,239 @@
+:root {
+    --eye-size: 100px;
+    --eye-backcolor: #ad0000;
+    --eye-color: #000;
+    --eye-shadow: #adadad59;
+    --eye-boll-shadow: rgb(27, 27, 27);
+}
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: serif;
+}
+
+body {
+    background-color: #000;
+}
+
+.card {
+   /* background-color: white; */
+    width: 300px;
+    height: 300px;
+    margin: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.circle {
+    border-radius: 50%;
+}
+
+.center {
+    margin: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.eye {
+    height: var(--eye-size);
+    width: var(--eye-size);
+    background-color: var(--eye-backcolor);
+    border: 6px solid var(--eye-color);
+    position: relative;
+}
+
+.eye-ball {
+    height: 55%;
+    width: 55%;
+    position: relative;
+    margin: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.eye-ball > div:first-of-type {
+    height: 100%;
+    width: 100%;
+    border: 4px solid var(--eye-color);
+    opacity: 0.5;
+    position: absolute;
+    border-radius: 50%;
+}
+
+.eye-ball > div:nth-of-type(2) {
+    position: absolute;
+    height: 45%;
+    width: 45%;
+    background-color: var(--eye-color);
+    box-shadow: 0 0 21px 3px var(--eye-boll-shadow);
+    border-radius: 50%;
+}
+
+.sp {
+    height: 50%;
+    width: 50%;
+    position: absolute;
+    font-size: 65px;
+}
+
+.sp span {
+    font-weight: bolder;
+    position: absolute;
+    display: block;
+    top: -44px;
+    color: var(--eye-color);
+}
+
+.eye-ball > div:nth-of-type(3) {
+    top: -48%;
+    left: 70%;
+    transform: rotate(244deg);
+}
+
+.eye-ball > div:nth-of-type(4) {
+    bottom: -46%;
+    right: -20%;
+    transform: rotate(-1deg);
+}
+
+.eye-ball > div:last-of-type {
+    top: 20%;
+    left: -60%;
+    transform: rotate(120deg);
+}
+
+@keyframes animation1 {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes an_div_first {
+    0%, 20%, 100% {
+        height: 100%;
+        width: 100%;
+        border: 4px solid var(--eye-color);
+        opacity: 0.5;
+        background-color: transparent;
+        margin: 0;
+        transform: translate(0, 0);
+    }
+    40%, 70% {
+        opacity: 1;
+        background-color: var(--eye-color);
+        width: 85%;
+        height: 85%;
+        margin: 50%;
+        transform: translate(-50%, -50%);
+    }
+}
+
+@keyframes an_div_2 {
+    0%, 20%, 100% {
+        height: 45%;
+        width: 45%;
+        background-color: var(--eye-color);
+        box-shadow: 0 0 21px 3px var(--eye-boll-shadow);
+        z-index: auto;
+    }
+    40%, 70% {
+        background-color: var(--eye-backcolor);
+        z-index: 777;
+        width: 25%;
+        height: 25%;
+    }
+}
+
+@keyframes an_div_3 {
+    0%, 20%, 100% {
+        top: -48%;
+        left: 70%;
+        height: 50%;
+        width: 50%;
+        font-size: 65px;
+    }
+    40%, 70% {
+        top: -19%;
+        left: 12%;
+        height: 100%;
+        width: 100%;
+        font-size: 165px;
+    }
+}
+
+@keyframes an_div_4 {
+    0%, 20%, 100% {
+        bottom: -46%;
+        right: -20%;
+        height: 50%;
+        width: 50%;
+        font-size: 65px;
+    }
+    40%, 70% {
+        bottom: -16%;
+        right: -9%;
+        height: 100%;
+        width: 100%;
+        font-size: 165px;
+    }
+}
+
+@keyframes an_div_last {
+    0%, 20%, 100% {
+        top: 20%;
+        left: -60%;
+        height: 50%;
+        width: 50%;
+        font-size: 65px;
+    }
+    40%, 70% {
+        top: -10%;
+        left: -16%;
+        height: 100%;
+        width: 100%;
+        font-size: 165px;
+    }
+}
+
+.sharingan3 {
+    animation: animation1 10s ease-in-out infinite;
+    animation-fill-mode: both;
+}
+
+.sharingan3 .eye-ball > div {
+    animation-duration: 10s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    animation-fill-mode: both;
+    animation-delay: 3s;
+}
+
+.sharingan3 .eye-ball > div:first-of-type {
+    animation-name: an_div_first;
+}
+
+.sharingan3 .eye-ball > div:nth-of-type(2) {
+    animation-name: an_div_2;
+}
+
+.sharingan3 .eye-ball > div:nth-of-type(3) {
+    animation-name: an_div_3;
+}
+
+.sharingan3 .eye-ball > div:nth-of-type(4) {
+    animation-name: an_div_4;
+}
+
+.sharingan3 .eye-ball > div:last-of-type {
+    animation-name: an_div_last;
+}
+
+
+.sharingan1,.sharingan2{
+    display: none;
+}
